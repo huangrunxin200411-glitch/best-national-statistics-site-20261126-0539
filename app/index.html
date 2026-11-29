@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japan in Numbers — National Statistics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">🇯🇵</span>
+    <div>
+      <div class="name">Japan in Numbers</div>
+      <div class="tag">National statistics, 2024 · 日本の統計</div>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <button type="button" data-page="overview" class="active">Overview</button>
+    <button type="button" data-page="population">Population</button>
+    <button type="button" data-page="economy">Economy</button>
+    <button type="button" data-page="society">Society</button>
+    <button type="button" data-page="regions">Regions</button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- Overview -->
+  <section class="page active" id="page-overview">
+    <h1>Japan at a glance</h1>
+    <p class="lede">The world's fourth-largest economy and its oldest society: 124 million people, a GDP of $4.03 trillion, and 29% of the population over 65. Every figure below is real, from the Statistics Bureau of Japan and the IMF, 2023–2024.</p>
+    <div class="cards" id="kpi-cards"></div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Population is falling</h2>
+        <p class="muted">Millions of people, 2010–2024. Japan's population has fallen every year since its 2008 peak.</p>
+        <canvas id="chart-pop" width="560" height="260"></canvas>
+      </div>
+      <div class="card">
+        <h2>GDP, nominal</h2>
+        <p class="muted">US$ trillion, 2010–2024. The yen's fall cut the dollar value even as the economy grew in yen.</p>
+        <canvas id="chart-gdp" width="560" height="260"></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h2>How to read this site</h2>
+      <p>Use the tabs above: <b>Population</b> for the age structure and the census timeline, <b>Economy</b> for GDP, jobs and trade, <b>Society</b> for health and education, and <b>Regions</b> for a sortable table of the twelve largest prefectures. All charts are drawn from the figures in <code>data.js</code>; sources are listed at the bottom of each page.</p>
+    </div>
+  </section>
+
+  <!-- Population -->
+  <section class="page" id="page-population">
+    <h1>Population</h1>
+    <p class="lede">124.0 million people (2024). Japan is shrinking and ageing faster than any other large country: births fell below 720,000 in 2024 while deaths passed 1.6 million.</p>
+    <div class="grid2">
+      <div class="card">
+        <h2>Age structure, 2024</h2>
+        <p class="muted">Share of the population by age group.</p>
+        <canvas id="chart-age" width="560" height="260"></canvas>
+        <p class="stat-line">Median age <b>49.1</b> · Fertility rate <b>1.20</b> children per woman · 65+ share <b>29.1%</b>, the highest in the world.</p>
+      </div>
+      <div class="card">
+        <h2>Population trend</h2>
+        <p class="muted">Millions, 2010–2024.</p>
+        <canvas id="chart-pop2" width="560" height="260"></canvas>
+        <p class="stat-line">Peak <b>128.1m</b> in 2008 · 2024 <b>124.0m</b> · down <b>0.7%</b> a year.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Census timeline</h2>
+      <ul class="timeline" id="timeline"></ul>
+    </div>
+    <p class="source">Source: Statistics Bureau of Japan, Population Estimates and Census, 2024.</p>
+  </section>
+
+  <!-- Economy -->
+  <section class="page" id="page-economy">
+    <h1>Economy</h1>
+    <p class="lede">GDP $4.03 trillion (2024, nominal), $32,500 per person. Unemployment 2.5%, inflation 2.7%. Services are 71% of the economy; cars are the largest export.</p>
+    <div class="grid2">
+      <div class="card">
+        <h2>GDP by year</h2>
+        <p class="muted">US$ trillion, nominal, 2010–2024.</p>
+        <canvas id="chart-gdp2" width="560" height="260"></canvas>
+      </div>
+      <div class="card">
+        <h2>Unemployment</h2>
+        <p class="muted">Percent of the labour force, 2010–2024.</p>
+        <canvas id="chart-unemp" width="560" height="260"></canvas>
+        <p class="stat-line">2024 <b>2.5%</b> · the lowest among the G7.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>GDP by sector, 2023</h2>
+        <canvas id="chart-sector" width="560" height="260"></canvas>
+      </div>
+      <div class="card">
+        <h2>Trade, 2023</h2>
+        <p class="stat-line">Exports <b>$717bn</b> · Imports <b>$786bn</b> · deficit <b>$69bn</b>.</p>
+        <h3>Top exports</h3>
+        <ul class="bars" id="exports"></ul>
+        <h3>Top trading partners</h3>
+        <ul class="bars" id="partners"></ul>
+      </div>
+    </div>
+    <p class="source">Source: IMF World Economic Outlook, 2024; Ministry of Finance trade statistics, 2023.</p>
+  </section>
+
+  <!-- Society -->
+  <section class="page" id="page-society">
+    <h1>Society</h1>
+    <p class="lede">The longest-lived people on earth: life expectancy 84.0 years. Literacy 99%, tertiary education 64% of young adults, and a homicide rate of 0.2 per 100,000 — among the lowest anywhere.</p>
+    <div class="cards" id="society-cards"></div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Health</h2>
+        <ul class="kv">
+          <li><span>Life expectancy, men</span><b>81.1 years</b></li>
+          <li><span>Life expectancy, women</span><b>87.1 years</b></li>
+          <li><span>Physicians per 1,000 people</span><b>2.6</b></li>
+          <li><span>Hospital beds per 1,000 people</span><b>12.6</b></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Education &amp; the internet</h2>
+        <ul class="kv">
+          <li><span>Adult literacy</span><b>99.0%</b></li>
+          <li><span>Tertiary education, age 25–34</span><b>64%</b></li>
+          <li><span>Internet users</span><b>84.9%</b></li>
+          <li><span>Urban population</span><b>91.8%</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Energy &amp; climate</h2>
+      <p>CO₂ per person <b>8.5 tonnes</b> a year. Renewables supplied <b>22.7%</b> of electricity in 2023, up from 10% a decade earlier; Japan aims for 36–38% by 2030.</p>
+    </div>
+    <p class="source">Source: Ministry of Health, Labour and Welfare; MEXT; World Bank, 2023–2024.</p>
+  </section>
+
+  <!-- Regions -->
+  <section class="page" id="page-regions">
+    <h1>Regions</h1>
+    <p class="lede">The twelve largest prefectures hold 71% of the population. Tokyo alone has 14.1 million people in 2,194 km² — denser than any other prefecture by a wide margin. Click a column heading to sort; use the box to filter by name.</p>
+    <div class="controls">
+      <input id="pref-filter" type="search" placeholder="Filter prefectures… (try “kawa”)" aria-label="Filter prefectures">
+      <span class="count" id="pref-count"></span>
+    </div>
+    <div class="tablewrap">
+      <table id="pref-table">
+        <thead>
+          <tr>
+            <th data-key="name">Prefecture ↕</th>
+            <th data-key="pop">Population (m) ↕</th>
+            <th data-key="area">Area (km²) ↕</th>
+            <th data-key="density">Density (/km²) ↕</th>
+            <th data-key="capital">Capital ↕</th>
+          </tr>
+        </thead>
+        <tbody id="pref-body"></tbody>
+      </table>
+    </div>
+    <p class="source">Source: Statistics Bureau of Japan, prefectural population estimates, 2024. Density = population ÷ area.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Japan in Numbers — an independent statistics site. Figures are approximate, from the Statistics Bureau of Japan, the IMF, the Ministry of Finance and the World Bank, 2023–2024. Built as static files; no data leaves your browser.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
